@@ -7,7 +7,6 @@ from app.services.venda_service import VendaService
 from app.utils.exceptions import ErroDeNegocio
 from app.utils.web_auth import COOKIE_TOKEN, web_login_required
 
-# Páginas HTML (Jinja). As rotas JSON continuam nos outros blueprints.
 web_bp = Blueprint("web", __name__)
 
 
@@ -33,8 +32,8 @@ def login_post():
         COOKIE_TOKEN,
         token,
         max_age=current_app.config["TOKEN_MAX_AGE"],
-        httponly=True,  # JavaScript não consegue ler o cookie
-        samesite="Lax",  # não é enviado em requisições de outros sites
+        httponly=True,
+        samesite="Lax",
     )
     return resposta
 

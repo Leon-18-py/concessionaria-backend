@@ -10,7 +10,6 @@ from app.utils.web_auth import web_login_required
 
 vendas_web_bp = Blueprint("web_vendas", __name__, url_prefix="/painel/vendas")
 
-# (valor gravado, texto exibido) — os valores precisam bater com FORMAS_PAGAMENTO do validators
 FORMAS = [
     ("pix", "Pix"),
     ("dinheiro", "Dinheiro"),
@@ -60,7 +59,6 @@ def nova_salvar():
         "placa": valores.get("placa"),
         "cliente_id": valores.get("cliente_id"),
         "forma_pagamento": valores.get("forma_pagamento"),
-        # campos vazios usam o padrão do service (preço de tabela / data de hoje)
         "valor_venda": valores.get("valor_venda") or None,
         "data_venda": valores.get("data_venda") or None,
     }

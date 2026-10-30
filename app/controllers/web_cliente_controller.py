@@ -11,7 +11,6 @@ clientes_web_bp = Blueprint("web_clientes", __name__, url_prefix="/painel/client
 
 @clientes_web_bp.app_template_filter("telefone")
 def formatar_telefone(valor):
-    """Mostra 88999991234 como (88) 99999-1234; se não for válido, devolve como veio."""
     digitos = re.sub(r"\D", "", str(valor or ""))
     if len(digitos) == 11:
         return f"({digitos[:2]}) {digitos[2:7]}-{digitos[7:]}"
@@ -44,7 +43,6 @@ def novo_salvar():
     try:
         ClienteService.cadastrar(dados)
     except ErroDeNegocio as erro:
-        # reexibe o formulário com o que foi digitado e a mensagem de erro
         return (
             render_template(
                 "clientes/form.html",

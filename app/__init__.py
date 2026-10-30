@@ -12,8 +12,7 @@ def create_app():
 
     db.init_app(app)
 
-    # importa os models para o SQLAlchemy conhecer as tabelas
-    from app import models  # noqa: F401
+    from app import models
 
     from app.controllers.auth_controller import auth_bp
     from app.controllers.cliente_controller import clientes_bp
@@ -52,7 +51,6 @@ def create_app():
     @click.argument("login")
     @click.argument("senha")
     def criar_funcionario(login, senha):
-        """Cria um funcionário: flask criar-funcionario LOGIN SENHA"""
         from app.services.auth_service import AuthService
 
         AuthService.criar_funcionario(login, senha)

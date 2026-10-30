@@ -9,8 +9,6 @@ COOKIE_TOKEN = "token"
 
 
 def web_login_required(funcao):
-    """Para as páginas HTML: lê o token do cookie (sem session / flask-login).
-    Sem token válido, redireciona para a tela de login."""
 
     @wraps(funcao)
     def wrapper(*args, **kwargs):

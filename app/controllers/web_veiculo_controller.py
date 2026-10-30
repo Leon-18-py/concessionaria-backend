@@ -9,7 +9,6 @@ veiculos_web_bp = Blueprint("web_veiculos", __name__, url_prefix="/painel/veicul
 
 @veiculos_web_bp.app_template_filter("real")
 def formatar_real(valor):
-    """35000 -> R$ 35.000,00"""
     try:
         numero = float(valor)
     except (TypeError, ValueError):
@@ -25,7 +24,6 @@ def listar():
     modelo = request.args.get("modelo", "").strip()
     so_disponiveis = request.args.get("disponiveis") == "1"
 
-    # busca por marca/modelo e filtro "somente disponíveis" usam a regra do service
     if marca or modelo or so_disponiveis:
         veiculos = VeiculoService.listar_disponiveis(marca or None, modelo or None)
     else:
