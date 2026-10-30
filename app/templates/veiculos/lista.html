@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block titulo %}Veículos — Concessionária{% endblock %}
+
+{% block conteudo %}
+<div class="barra">
+  <div>
+    <h1>Veículos</h1>
+    <p class="sub">{{ veiculos|length }} encontrado(s)</p>
+  </div>
+  <a class="botao" href="{{ url_for('web_veiculos.novo_form') }}">+ Novo veículo</a>
+</div>
+
+<form class="cartao filtros" method="get" action="{{ url_for('web_veiculos.listar') }}">
+  <div>
+    <label for="marca">Marca</label>
+    <input type="text" id="marca" name="marca" value="{{ filtros.marca }}" placeholder="Ex.: Fiat">
+  </div>
+  <div>
+    <label for="modelo">Modelo</label>
+    <input type="text" id="modelo" name="modelo" value="{{ filtros.modelo }}" placeholder="Ex.: Uno">
+  </div>
+  <label class="check">
+    <input type="checkbox" name="disponiveis" value="1" {% if filtros.disponiveis %}checked{% endif %}>
+    Somente disponíveis
+  </label>
+  <div class="filtros-botoes">
+    <button type="submit" class="botao">Buscar</button>
+    <a class="botao botao-cinza" href="{{ url_for('web_veiculos.listar') }}">Limpar</a>
+  </div>
+</form>
+<p class="dica">A busca por marca ou modelo considera apenas veículos disponíveis.</p>
+
+<div class="cartao tabela-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Placa</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Ano</th>
+        <th>Preço</th>
+        <th>Status</th>
+        <th class="col-acoes">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in veiculos %}
+      <tr>
+        <td>{{ v.placa }}</td>
+        <td>{{ v.marca }}</td>
+        <td>{{ v.modelo }}</td>
+        <td>{{ v.ano }}</td>
+        <td>{{ v.preco|real }}</td>
+        <td>
+          {% if v.disponivel %}
+            <span class="selo selo-ok">Disponível</span>
+          {% else %}
+            <span class="selo selo-off">Indisponível</span>
+          {% endif %}
+        </td>
+        <td class="col-acoes">
+          <a class="botao botao-pequeno" href="{{ url_for('web_veiculos.editar_form', placa=v.placa) }}">Editar</a>
+          <form class="inline" method="post"
+                action="{{ url_for('web_veiculos.remover', placa=v.placa) }}"
+                onsubmit="return confirm('Remover o veículo {{ v.placa|e }}?');">
+            <button type="submit" class="botao botao-pequeno botao-perigo">Remover</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="vazio">Nenhum veículo encontrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

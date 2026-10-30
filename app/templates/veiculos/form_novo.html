@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Novo veículo — Concessionária{% endblock %}
+
+{% block conteudo %}
+<h1>Novo veículo</h1>
+<p class="sub">O veículo entra no estoque como disponível</p>
+
+<section class="cartao cartao-form">
+  <form method="post" action="{{ url_for('web_veiculos.novo_salvar') }}">
+    <label for="marca">Marca</label>
+    <input type="text" id="marca" name="marca" value="{{ veiculo.marca }}" required autofocus>
+
+    <label for="modelo">Modelo</label>
+    <input type="text" id="modelo" name="modelo" value="{{ veiculo.modelo }}" required>
+
+    <label for="ano">Ano</label>
+    <input type="number" id="ano" name="ano" value="{{ veiculo.ano }}" min="1900" required>
+
+    <label for="placa">Placa</label>
+    <input type="text" id="placa" name="placa" value="{{ veiculo.placa }}" maxlength="10"
+           placeholder="ABC1D23" class="maiusculo" required>
+
+    <label for="preco">Preço (R$)</label>
+    <input type="number" id="preco" name="preco" value="{{ veiculo.preco }}" step="0.01" min="0.01" required>
+
+    <div class="botoes">
+      <button type="submit" class="botao">Salvar</button>
+      <a class="botao botao-cinza" href="{{ url_for('web_veiculos.listar') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

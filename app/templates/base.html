@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Concessionária{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  {% if g.funcionario %}
+  <header class="topo">
+    <a class="marca" href="{{ url_for('web.painel') }}">🚗 Concessionária</a>
+    <nav>
+      <a href="{{ url_for('web.painel') }}">Início</a>
+      <a href="{{ url_for('web_clientes.listar') }}">Clientes</a>
+      <a href="{{ url_for('web_veiculos.listar') }}">Veículos</a>
+      <a href="{{ url_for('web_vendas.listar') }}">Vendas</a>
+    </nav>
+    <div class="usuario">
+      <span>{{ g.funcionario.login }}</span>
+      <a class="botao botao-sec" href="{{ url_for('web.logout') }}">Sair</a>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="conteudo">
+    {% if request.args.get('ok') %}
+      <div class="aviso aviso-ok">{{ request.args.get('ok') }}</div>
+    {% endif %}
+    {% if request.args.get('erro') and not erro %}
+      <div class="aviso aviso-erro">{{ request.args.get('erro') }}</div>
+    {% endif %}
+    {% if erro %}
+      <div class="aviso aviso-erro">{{ erro }}</div>
+    {% endif %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

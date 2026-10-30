@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Vendas — Concessionária{% endblock %}
+
+{% block conteudo %}
+<div class="barra">
+  <div>
+    <h1>Vendas</h1>
+    <p class="sub">
+      {{ vendas|length }} venda(s) registrada(s)
+      {% if vendas %}· total {{ vendas|sum(attribute='valor_venda')|real }}{% endif %}
+    </p>
+  </div>
+  <a class="botao" href="{{ url_for('web_vendas.nova_form') }}">+ Nova venda</a>
+</div>
+
+<div class="cartao tabela-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Data</th>
+        <th>Veículo</th>
+        <th>Cliente</th>
+        <th>Valor</th>
+        <th>Pagamento</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in vendas %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.data_venda.strftime('%d/%m/%Y') }}</td>
+        <td>{{ v.veiculo.marca }} {{ v.veiculo.modelo }} <span class="suave">· {{ v.veiculo.placa }}</span></td>
+        <td>{{ v.cliente.nome }}</td>
+        <td>{{ v.valor_venda|real }}</td>
+        <td>{{ v.forma_pagamento|forma_pagamento }}</td>
+        <td><span class="selo selo-ok">{{ v.status }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="vazio">Nenhuma venda registrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
